@@ -30,7 +30,7 @@ func (s *Manager) TestRequest() {
 }
 
 func (s *Manager) AnswerReview(ctx context.Context, request string) (string, error) {
-	model := "ft:gpt-4.1-mini-2025-04-14:vommy-team:reviews:CfY3KAFG"
+	model := "ft:gpt-4.1-mini-2025-04-14:vommy-team::ClIPlos9"
 
 	chatCompletion, err := s.client.Chat.Completions.New(ctx, openai.ChatCompletionNewParams{
 		Messages: []openai.ChatCompletionMessageParamUnion{
