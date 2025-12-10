@@ -1,0 +1,27 @@
+version: "3.9"
+
+services:
+  gpt:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: chatgpt-service
+    restart: always
+    ports:
+      - "0.0.0.0:8076:8076"
+    volumes:
+      - ./cfg/local.toml:/cfg/local.toml
+    networks:
+          - app-network
+
+networks:
+  app-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: "172.20.0.0/16"  # Фиксированная подсеть
+    driver_opts:
+      com.docker.network.driver.mtu: 1280
+
+volumes:
+  pgdata:
