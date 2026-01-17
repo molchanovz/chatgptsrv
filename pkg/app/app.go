@@ -20,6 +20,7 @@ type Config struct {
 	}
 	OpenAI struct {
 		Token string
+		Model string
 	}
 }
 
@@ -41,7 +42,7 @@ func New(appName string, sl embedlog.Logger, cfg Config) *App {
 		Logger:  sl,
 	}
 
-	a.chatGPTManager = chatgpt.NewManager(cfg.OpenAI.Token)
+	a.chatGPTManager = chatgpt.NewManager(cfg.OpenAI.Token, cfg.OpenAI.Model)
 	return a
 }
 

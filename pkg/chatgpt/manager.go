@@ -8,35 +8,23 @@ import (
 
 type Manager struct {
 	client openai.Client
+	model  string
 }
 
-func NewManager(token string) *Manager {
-	return &Manager{client: openai.NewClient(
-		opt.WithAPIKey(token),
-	)}
-}
-
-func (s *Manager) TestRequest() {
-	chatCompletion, err := s.client.Chat.Completions.New(context.TODO(), openai.ChatCompletionNewParams{
-		Messages: []openai.ChatCompletionMessageParamUnion{
-			openai.UserMessage("Say this is a test"),
-		},
-		Model: openai.ChatModelGPT4o,
-	})
-	if err != nil {
-		panic(err.Error())
-	}
-	println(chatCompletion.Choices[0].Message.Content)
+func NewManager(token string, model string) *Manager {
+	return &Manager{
+		client: openai.NewClient(
+			opt.WithAPIKey(token),
+		),
+		model: model}
 }
 
 func (s *Manager) AnswerReview(ctx context.Context, request string) (string, error) {
-	model := "ft:gpt-4.1-mini-2025-04-14:vommy-team::ClIPlos9"
-
 	chatCompletion, err := s.client.Chat.Completions.New(ctx, openai.ChatCompletionNewParams{
 		Messages: []openai.ChatCompletionMessageParamUnion{
 			openai.UserMessage(request),
 		},
-		Model: model,
+		Model: s.model,
 	})
 	if err != nil {
 		return "", err

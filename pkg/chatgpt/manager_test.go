@@ -23,15 +23,7 @@ func setup() error {
 	return err
 }
 
-func TestNewService(t *testing.T) {
-	err := setup()
-	require.NoError(t, err)
-	require.NotNil(t, cfg)
-
-	service := NewManager(cfg.OpenAI.Token)
-
-	Convey("Channels", t, func() {
-		var request = `
+const Prompt = `
 Ты — автоответчик компании. Твоя задача — кратко и вежливо отвечать на отзывы покупателей.
 
 Требования:
@@ -42,9 +34,20 @@ func TestNewService(t *testing.T) {
 5. Запрещено рекомендовать другие товары.
 6. Запрещено указывать или описывать товар, если покупатель сам его не назвал.
 7. Всегда пиши с заглавной буквы
+`
 
-Отзыв на SM-DH-35L на 4 звезд.
-Отзыв: Что мне еще купить к нему?`
+func TestNewService(t *testing.T) {
+	err := setup()
+	require.NoError(t, err)
+	require.NotNil(t, cfg)
+
+	service := NewManager(cfg.OpenAI.Token, "ft:gpt-4.1-2025-04-14:vommy-team:reviews3-0:CyzMLZcx")
+
+	Convey("Channels", t, func() {
+		var request = Prompt + `
+			Отзыв на vm-1 на 1 звезд.
+			Описание товара: Песочный фильтр насос для бассейнов до 18 м3
+			Отзыв: Не смогли собрать без инструкции`
 		answer, err := service.AnswerReview(t.Context(), request)
 		So(err, ShouldBeNil)
 		So(answer, ShouldNotBeNil)
