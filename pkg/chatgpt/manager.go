@@ -2,8 +2,10 @@ package chatgpt
 
 import (
 	"context"
+
 	"github.com/openai/openai-go/v3"
 	opt "github.com/openai/openai-go/v3/option"
+	"github.com/openai/openai-go/v3/shared"
 )
 
 type Manager struct {
@@ -25,6 +27,10 @@ func (s *Manager) AnswerReview(ctx context.Context, request string) (string, err
 			openai.UserMessage(request),
 		},
 		Model: s.model,
+		// The review prompt asks for a strict JSON object ({answer, to_operator}).
+		ResponseFormat: openai.ChatCompletionNewParamsResponseFormatUnion{
+			OfJSONObject: &shared.ResponseFormatJSONObjectParam{},
+		},
 	})
 	if err != nil {
 		return "", err

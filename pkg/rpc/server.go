@@ -1,8 +1,9 @@
 package rpc
 
 import (
-	"chatgptsrv/pkg/chatgpt"
 	"net/http"
+
+	"chatgptsrv/pkg/chatgpt"
 
 	"github.com/vmkteam/embedlog"
 	zm "github.com/vmkteam/zenrpc-middleware"

@@ -1,8 +1,10 @@
 package rpc
 
 import (
-	"chatgptsrv/pkg/chatgpt"
 	"context"
+
+	"chatgptsrv/pkg/chatgpt"
+
 	"github.com/vmkteam/embedlog"
 	"github.com/vmkteam/zenrpc/v2"
 )

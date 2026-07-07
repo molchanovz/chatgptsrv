@@ -3,7 +3,6 @@ package app
 import (
 	"context"
 	"fmt"
-	"github.com/vmkteam/rpcgen/v2/golang"
 	"net/http"
 	_ "net/http/pprof"
 
@@ -13,6 +12,7 @@ import (
 	"github.com/labstack/echo/v4/middleware"
 	"github.com/vmkteam/appkit"
 	"github.com/vmkteam/rpcgen/v2"
+	"github.com/vmkteam/rpcgen/v2/golang"
 	"github.com/vmkteam/zenrpc/v2"
 )
 
@@ -68,5 +68,4 @@ func (a *App) registerAPIHandlers() {
 	a.echo.Any("/v1/rpc/openrpc.json", appkit.EchoHandlerFunc(rpcgen.Handler(gen.OpenRPC("chatgptsrv", "http://localhost:8075/v1/rpc"))))
 	a.echo.Any("/v1/rpc/api.ts", appkit.EchoHandlerFunc(rpcgen.Handler(gen.TSClient(nil))))
 	a.echo.Any("/int/rpc/api.go", appkit.EchoHandlerFunc(rpcgen.Handler(gen.GoClient(golang.Settings{Package: "chatgptsrv"}))))
-
 }

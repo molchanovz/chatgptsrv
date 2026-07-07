@@ -1,14 +1,14 @@
 package app
 
 import (
-	"chatgptsrv/pkg/chatgpt"
 	"context"
 	"time"
+
+	"chatgptsrv/pkg/chatgpt"
 
 	"github.com/labstack/echo/v4"
 	"github.com/vmkteam/appkit"
 	"github.com/vmkteam/embedlog"
-	"github.com/vmkteam/zenrpc/v2"
 )
 
 type Config struct {
@@ -29,7 +29,6 @@ type App struct {
 	appName string
 	cfg     Config
 	echo    *echo.Echo
-	rpcSrv  *zenrpc.Server
 
 	chatGPTManager *chatgpt.Manager
 }
